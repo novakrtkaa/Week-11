@@ -10,7 +10,6 @@ body {
     color: #6b5b4d;
 }
 
-/* 1. HEADER & NAVIGATION (Fixed) */
 header {
     background-color: #d6ccc2;
     position: fixed;
@@ -51,7 +50,6 @@ nav {
     color: #a89685;
 }
 
-/* 2. HERO SECTION */
 .hero {
     margin-top: 70px;
     background-color: #e3d5ca;
@@ -85,7 +83,6 @@ nav {
     background-color: #9a8570;
 }
 
-/* 3. ABOUT SECTION */
 .about {
     padding: 60px 5%;
     max-width: 1000px;
@@ -118,7 +115,6 @@ nav {
     border-radius: 3px;
 }
 
-/* 4. PORTFOLIO */
 .portfolio {
     padding: 60px 5%;
     background-color: #e3d5ca;
@@ -173,7 +169,6 @@ nav {
     font-size: 0.85rem;
 }
 
-/* ORGANIZATION SECTION */
 .organization {
     padding: 60px 5%;
     max-width: 1000px;
@@ -212,7 +207,6 @@ nav {
     line-height: 1.5;
 }
 
-/* 5. CONTACT FORM */
 .contact {
     padding: 60px 5%;
     max-width: 600px;
@@ -269,7 +263,6 @@ nav {
     background-color: #9a8570;
 }
 
-/* 6. FOOTER */
 footer {
     background-color: #d6ccc2;
     color: #6b5b4d;
@@ -298,7 +291,6 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .nav-links {
         gap: 1rem;
