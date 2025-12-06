@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Mahasiswa Sistem Informasi ITK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5ebe0;
+            color: #6b5b4d;
+        }
+
+        header {
+            background-color: #d6ccc2;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6b5b4d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6b5b4d;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a89685;
+        }
+
+        .hero {
+            margin-top: 70px;
+            background-color: #e3d5ca;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #6b5b4d;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #8b7a6a;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btn {
+            background-color: #b09a82;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: #9a8570;
+        }
+
+        .about {
+            padding: 60px 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            color: #6b5b4d;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            background-color: #e3d5ca;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid #b09a82;
+            border-radius: 3px;
+        }
+
+        .portfolio {
+            padding: 60px 5%;
+            background-color: #e3d5ca;
+        }
+
+        .portfolio h2 {
+            font-size: 2rem;
+            color: #6b5b4d;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            background-color: #f5ebe0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-item h3 {
+            color: #6b5b4d;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-item p {
+            color: #8b7a6a;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .tech-badge {
+            background-color: #d6ccc2;
+            color: #6b5b4d;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .organization {
+            padding: 60px 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .organization h2 {
+            font-size: 2rem;
+            color: #6b5b4d;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .org-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .org-item {
+            background-color: #e3d5ca;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #b09a82;
+        }
+
+        .org-item h3 {
+            color: #6b5b4d;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .org-item p {
+            color: #8b7a6a;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .contact {
+            padding: 60px 5%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            color: #6b5b4d;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #6b5b4d;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d6ccc2;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: white;
+            font-family: 'Georgia', serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #b09a82;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .submit-btn:hover {
+            background-color: #9a8570;
+        }
+
+        footer {
+            background-color: #d6ccc2;
+            color: #6b5b4d;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #6b5b4d;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #a89685;
+        }
+
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .portfolio-grid,
+            .org-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#organization">Organization</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Selamat Datang di Portfolio Saya</h1>
+        <p>Mahasiswa Sistem Informasi - Institut Teknologi Kalimantan</p>
+        <a href="#portfolio" class="hero-btn">Lihat Portfolio</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Tentang Saya</h2>
+        <p>Saya adalah mahasiswa Sistem Informasi semester 3 di Institut Teknologi Kalimantan dengan minat yang kuat dalam pengembangan aplikasi berbasis web, analisis data, dan manajemen proyek IT. Saya terus mengembangkan kemampuan teknis dan soft skills melalui berbagai proyek akademik dan pengalaman organisasi.</p>
+        <p>Keahlian yang saya miliki:</p>
+        <ul class="skills-list">
+            <li>HTML & CSS - Pengembangan struktur dan styling halaman web</li>
+            <li>PHP - Pemrograman backend untuk aplikasi web dinamis</li>
+            <li>MySQL - Database management dan query optimization</li>
+            <li>MVC Architecture - Pengembangan aplikasi dengan pola arsitektur terstruktur</li>
+            <li>CRUD Operations - Create, Read, Update, Delete pada aplikasi web</li>
+            <li>Data Analysis - Analisis dan pengolahan data</li>
+        </ul>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>Proyek Saya</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <h3>Sistem Reservasi Lapangan Badminton</h3>
+                <p>Aplikasi web untuk manajemen reservasi lapangan badminton dengan fitur CRUD lengkap. Sistem ini memudahkan pengelolaan jadwal pemesanan lapangan, dan konfirmasi booking secara real-time menggunakan arsitektur MVC.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">PHP</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">MVC</span>
+                    <span class="tech-badge">CRUD</span>
+                    <span class="tech-badge">CSS</span>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <h3>List Koleksi Film</h3>
+                <p>Aplikasi untuk mengelola koleksi film pribadi dengan fitur pencarian, penambahan, edit, dan hapus data film. Dibangun menggunakan pattern MVC untuk struktur kode yang rapi, maintainable, dan mudah dikembangkan.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">PHP</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">MVC</span>
+                    <span class="tech-badge">CRUD</span>
+                    <span class="tech-badge">CSS</span>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <h3>Sistem Manajemen Anggota UKM Musik</h3>
+                <p>Aplikasi untuk mengelola data anggota yang aktif pada UKM Musik ITK. Sistem ini membantu koordinasi organisasi menjadi lebih terstruktur dan efisien.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">PHP</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">MVC</span>
+                    <span class="tech-badge">CRUD</span>
+                    <span class="tech-badge">CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="organization" class="organization">
+        <h2>Pengalaman Organisasi</h2>
+        <div class="org-grid">
+            <div class="org-item">
+                <h3>Staff HMSI - Student Interest & Talent Affairs</h3>
+                <p>Staff Departemen Student Interest and Talent Affairs di Himpunan Mahasiswa Sistem Informasi Institut Teknologi Kalimantan. Bertanggung jawab dalam mengembangkan minat dan bakat mahasiswa melalui berbagai program dan kegiatan.</p>
+            </div>
+            <div class="org-item">
+                <h3>Staff Public Relations - INSPACE 2025</h3>
+                <p>Staff Divisi Public Relations pada acara INSPACE 2025. Mengelola komunikasi dan hubungan eksternal dengan berbagai stakeholder, media, dan masyarakat untuk kesuksesan acara.</p>
+            </div>
+            <div class="org-item">
+                <h3>Staff Marketing - UKM Tari ITK</h3>
+                <p>Staff Divisi Marketing UKM Tari ITK. Bertanggung jawab dalam promosi dan branding kegiatan serta penampilan UKM Tari melalui strategi marketing digital dan konvensional.</p>
+            </div>
+            <div class="org-item">
+                <h3>Anggota UKM Musik ITK</h3>
+                <p>Anggota aktif UKM Musik Institut Teknologi Kalimantan. Berpartisipasi dalam berbagai kegiatan dan penampilan musik kampus serta berkolaborasi dengan anggota lainnya.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Hubungi Saya</h2>
+        <form>
+            <div class="form-group">
+                <label for="name">Nama</label>
+                <input type="text" id="name" placeholder="Nama Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="email@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" placeholder="Tulis pesan Anda..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#organization">Organization</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Portfolio - Mahasiswa Sistem Informasi</p>
+        </div>
+    </footer>
+</body>
+</html>
